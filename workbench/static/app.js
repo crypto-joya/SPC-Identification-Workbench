@@ -353,14 +353,14 @@ function stageInferenceSeconds(stage){
 function formatDuration(value){
  const seconds=durationSeconds(value);if(seconds===null)return '—';
  const hundredths=Math.round(seconds*100),hours=Math.floor(hundredths/360000),minutes=Math.floor(hundredths/6000)%60,remainder=(hundredths%6000/100).toFixed(2);
- return (hours?`${hours}小时 `:'')+(hours||minutes?`${minutes}分 `:'')+`${remainder}秒`;
+ return (hours?t('{0}小时',hours)+' ':'')+(hours||minutes?t('{0}分',minutes)+' ':'')+t('{0}秒',remainder);
 }
 function cumulativeInferenceTime(stages){
  const sent=(stages||[]).filter(stage=>stage.input_submitted===true);
  const recorded=sent.map(stageInferenceSeconds).filter(value=>value!==null);
  if(!recorded.length)return '—';
  const value=formatDuration(recorded.reduce((sum,seconds)=>sum+seconds,0));
- return recorded.length===sent.length?value:`已记录${value}（${recorded.length}/${sent.length}次调用）`;
+ return recorded.length===sent.length?value:t('已记录{0}（{1}/{2}次调用）',value,recorded.length,sent.length);
 }
 function renderIntegrity(caseInfo,result){
  const target=clear($('detail-integrity')),dl=node('dl','integrity-grid');addPair(dl,'原始病历字符数',fmt(caseInfo.original_chars));addPair(dl,'已发送病历字符数',fmt(result.submitted_chars));if(result.conclusion_source==='regex_rules')addPair(dl,'本地规则已处理字符数',fmt(result.processed_chars));addPair(dl,'输入完整性',integrityNames[result.truncation]||'尚未运行');addPair(dl,'本例总耗时',formatDuration(result.elapsed));addPair(dl,'累计推理耗时（含重试）',result.conclusion_source==='regex_rules'?'不适用 · 0次模型调用':cumulativeInferenceTime(result.stages));target.append(dl);

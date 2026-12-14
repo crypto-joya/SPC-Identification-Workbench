@@ -190,6 +190,10 @@ SPC 类型|SPC type
 否|No
 完整病历判断|Full-record classification
 模型|Model
+{0}小时|{0} h
+{0}分|{0} min
+{0}秒|{0} s
+已记录{0}（{1}/{2}次调用）|{0} recorded ({1}/{2} calls)
 本阶段推理耗时|Stage inference time
 原始病历字符数|Source characters
 已发送病历字符数|Submitted record characters
