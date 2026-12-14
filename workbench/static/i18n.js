@@ -441,6 +441,7 @@ E1 · 原版提示词 · v5r|E1 · Original prompt · v5r
 输出格式待核查：{0}|Output format needs review: {0}
 判断完成|Classification complete
 准备运行|Preparing to run
+批次已完成|Batch completed
 完整病历判断_技术重试_1|Full-record classification · Retry 1
 完整病历判断_技术重试_2|Full-record classification · Retry 2
 格式转换仅限界面显示|Translation is for display only
