@@ -79,7 +79,7 @@ SPC结论 / 类型|SPC conclusion / type
 等待选择|Select a case
 纵向临床文本|Longitudinal clinical text
 结论与事件|Conclusion and events
-运行与输入核验|Run and Input Verification
+运行诊断面板|Run Diagnostics Panel
 选择左侧病例，查看完整病程。|Select a case to open the full clinical record.
 原文引用|Source excerpts
 失败病例单独记录，不计作非SPC · 原始文本始终保留|Failures are recorded separately from non-SPC results. Source text is retained.
