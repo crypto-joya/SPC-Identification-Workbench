@@ -20,7 +20,7 @@ class Native:
         self.refresh()
     def refresh(self):
         loaded=get('/api/ps')['models']
-        assert len(loaded)==1 and loaded[0]['name']==MODEL and loaded[0]['context_length']==32768
+        assert len(loaded)==1 and loaded[0]['name']==MODEL and loaded[0]['context_length']==S.NUM_CTX
         rows=subprocess.run(['ps','-axo','pid=,command='],capture_output=True,text=True,check=True).stdout.splitlines()
         ports=[int(re.search(r'--port[= ]+(\d+)',r).group(1)) for r in rows if 'llama-server' in r and re.search(r'--port[= ]+(\d+)',r)]
         assert len(ports)==1,'Require one local tokenizer runner'
@@ -34,8 +34,8 @@ class Native:
         count=len(post('/tokenize',{'content':rendered,'add_special':True,'parse_special':True},base=self.base)['tokens'])
         return {'task_prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),
                 'rendered_prompt_sha256':hashlib.sha256(rendered.encode()).hexdigest(),
-                'rendered_input_tokens':count,'maximum_input_plus_output_tokens':count+8192,
-                'budget_fits':count+8192<=32768,'task_prompt_complete_in_rendering':True}
+                'rendered_input_tokens':count,'maximum_input_plus_output_tokens':count + S.NUM_PREDICT,
+                'budget_fits':count + S.NUM_PREDICT <= S.NUM_CTX,'task_prompt_complete_in_rendering':True}
 
 def install_observer(native,log):
     original=S.LocalRequestAudit

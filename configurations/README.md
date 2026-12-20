@@ -12,4 +12,18 @@
 
 Install dependencies with `python3 -m pip install -r requirements.txt`. Use a CSV with `patient_id` and `timeline_text` columns. For C1, C2, C3, C5 and C6, set `SPC_INPUT_FILE` and run the corresponding script in Python. C1 is regex based. For C4 and C7, use `--input FILE --output FILE`; add `--execute` to enable inference. See each script for its model settings and available options. The standalone timeline scripts retain their original dataset and Ollama compatibility checks.
 
+## Inference defaults for C2–C7
+
+The standalone scripts use the following defaults to match the settings recorded in the study runs. C1 is rule-based and does not call a language model.
+
+| Setting | Default |
+| --- | ---: |
+| Temperature | 0.6 |
+| Seed | 42 |
+| Context window (`num_ctx`) | 131,072 tokens |
+| Maximum generated tokens per call (`num_predict`) | 16,384 tokens |
+| Inference timeout per call | 3,600 seconds |
+
+For C2, C3, C5 and C6, leave `SPC_NUM_CTX` and `SPC_NUM_PREDICT` unset to use the study defaults. C4 reads its generation options from `timeline_shared.py`. C7 defines them in its entry point. Model loading and metadata checks have separate timeouts.
+
 The scripts retain their original prompts and logic. This directory records the source versions listed above. The graphical workbench has its own execution and audit layer.

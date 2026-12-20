@@ -140,7 +140,7 @@ Output valid JSON only, in English only. No explanation outside JSON.
 ROOT = Path(__file__).resolve().parent
 MODEL = 'deepseek-r1:32b'
 DIGEST = 'edba8017331d15236e57480eb45406c0d721db77a4cdcf234df500fc2ad3960c'
-OPTIONS = {'temperature': 0.6, 'seed': 42, 'num_ctx': 32768, 'num_predict': 8192}
+OPTIONS = {'temperature': 0.6, 'seed': 42, 'num_ctx': 131072, 'num_predict': 16384}
 DEV_SHA = '57bd60e0588cb7b9f69120ede2dd5650034e5d65526a17e5e1849fe48f124621'
 STATUSES = ['suspected', 'confirmed_malignancy', 'in_situ_or_hgin_only', 'benign', 'uncertain', 'ruled_out']
 TYPES = ['primary', 'recurrence', 'metastasis', 'direct_extension', 'uncertain']
@@ -928,7 +928,7 @@ class LocalClient:
                      'payload_sha256': digest(compact(payload)), 'input_token_bound': count}
             append(self.output / 'request_audit.jsonl', {**entry, 'status': 'submitted'})
             try:
-                response = self.request('/api/generate', payload, timeout=1800)
+                response = self.request('/api/generate', payload, timeout=3600)
             except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
                 append(self.output / 'request_audit.jsonl', {**entry, 'status': 'transport_failure', 'completed_utc': utc(), 'error_type': type(error).__name__})
                 retryable = not isinstance(error, urllib.error.HTTPError) or error.code in {408, 429, 500, 502, 503, 504}

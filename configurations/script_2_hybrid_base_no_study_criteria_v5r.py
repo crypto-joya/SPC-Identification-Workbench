@@ -24,7 +24,7 @@ RUN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUTPUT_FILE = os.path.join(RUN_DIR, "script_2_hybrid_base_no_study_criteria_v5_revised_predictions.csv")
 ERROR_LOG = os.path.join(RUN_DIR, "script_2_hybrid_base_no_study_criteria_v5_error.log")
 MAX_RETRIES = 3
-TIMEOUT = 720
+TIMEOUT = 3600
 
 # =========================
 # LLM

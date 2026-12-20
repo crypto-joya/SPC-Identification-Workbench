@@ -505,7 +505,7 @@ class Client(s.LocalClient):
                 'prompt_sha256': s.digest(prompt), 'payload_sha256': s.digest(s.compact(payload))}
             s.append(self.output/'request_audit.jsonl', {**entry, 'status': 'submitted'})
             try:
-                response = self.request('/api/generate', payload, timeout=1800)
+                response = self.request('/api/generate', payload, timeout=3600)
             except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
                 s.append(self.output/'request_audit.jsonl', {**entry, 'status': 'transport_failure', 'completed_utc': s.utc(), 'error_type': type(error).__name__})
                 retryable = not isinstance(error, urllib.error.HTTPError) or error.code in {408, 429, 500, 502, 503, 504}

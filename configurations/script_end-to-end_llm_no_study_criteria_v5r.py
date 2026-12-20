@@ -24,7 +24,7 @@ OUTPUT_FILE = os.path.join(RUN_DIR, "script_end-to-end_llm_no_study_criteria_v5_
 ERROR_LOG = os.path.join(RUN_DIR, "script_end-to-end_llm_no_study_criteria_v5_error.log")
 
 MAX_RETRIES = 3
-TIMEOUT = 720
+TIMEOUT = 3600
 
 
 # =========================

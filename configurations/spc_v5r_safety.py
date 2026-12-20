@@ -26,8 +26,8 @@ EXPECTED_MODEL_DIGEST = {
     "qwen2.5:32b": "9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368",
 }
 
-NUM_CTX = int(os.environ.get("SPC_NUM_CTX", "32768"))
-NUM_PREDICT = int(os.environ.get("SPC_NUM_PREDICT", "8192"))
+NUM_CTX = int(os.environ.get("SPC_NUM_CTX", "131072"))
+NUM_PREDICT = int(os.environ.get("SPC_NUM_PREDICT", "16384"))
 
 
 def sha256_file(path: str) -> str:
@@ -366,8 +366,8 @@ def validate_extraction(value: dict) -> None:
 
 @dataclass(frozen=True)
 class RuntimePolicy:
-    context_tokens: int = 32768
-    maximum_generated_tokens: int = 8192
+    context_tokens: int = NUM_CTX
+    maximum_generated_tokens: int = NUM_PREDICT
     temperature: float = 0.6
     seed: int = 42
 
@@ -402,7 +402,7 @@ class LocalRequestAudit:
             handle.flush()
             os.fsync(handle.fileno())
 
-    def generate(self, *, case_id: str, stage: str, model: str, prompt: str, attempt: int = 1, source_text: str | None = None, timeout: int = 720, format_schema=None, frozen_values=None, repair_round: int = 0, task_prompt_sha256=None) -> dict:
+    def generate(self, *, case_id: str, stage: str, model: str, prompt: str, attempt: int = 1, source_text: str | None = None, timeout: int = 3600, format_schema=None, frozen_values=None, repair_round: int = 0, task_prompt_sha256=None) -> dict:
         self.last_response = None
         if stage not in ('extraction', 'reasoning', 'initial_reasoning', 'reflection', 'end_to_end'):
             raise ValueError('invalid_stage')
